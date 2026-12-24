@@ -1,0 +1,10 @@
+# never upload keys or local leftovers
+.env
+.env.*
+!.env.example
+node_modules
+dist
+preview
+.github
+.git
+*.log

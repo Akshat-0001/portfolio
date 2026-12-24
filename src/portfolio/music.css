@@ -1,0 +1,43 @@
+.music{position:relative;display:flex;flex-direction:column;overflow:hidden;background:#0b0b12;color:#fff;user-select:none}
+.mu-bg{position:absolute;inset:0;animation:mu-fade .7s ease both}
+@keyframes mu-fade{from{opacity:0}}
+.mu-scroll{position:relative;flex:1;min-height:0;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;scrollbar-width:none}
+.mu-now{flex:1 1 280px;display:flex;flex-direction:column;align-items:center;gap:14px;padding:22px 26px}
+.mu-art{display:grid;place-items:center;width:100%;height:100%;border-radius:inherit;overflow:hidden;color:rgba(255,255,255,.92)}
+.mu-cover{width:min(240px,64vw);aspect-ratio:1;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.45);transform:scale(.84);transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
+.mu-cover.on{transform:none}
+.mu-title{width:100%;max-width:310px;line-height:1.3}
+.mu-title b{display:block;font-size:22px}
+.music small{display:block;font-size:13px;opacity:.65}
+.mu-seek,.mu-now>input{width:100%;max-width:310px}
+.mu-seek span{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.music input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;cursor:pointer;touch-action:none}
+.music input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,#fff var(--at),rgba(255,255,255,.24) var(--at))}
+.music input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;margin-top:-3.500px;border-radius:50%;background:#fff}
+.music input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.24)}
+.music input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
+.mu-now>input{max-width:260px}
+.mu-keys{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:310px}
+.mu-keys button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;cursor:pointer;transition:transform .15s,background .2s}
+.mu-keys button:active{transform:scale(.85)}
+.mu-keys .mu-play{width:66px;height:66px;background:#fff;color:#14141c}
+.mu-keys .mu-mode{width:38px;height:38px;opacity:.55}
+.mu-keys .mu-mode[aria-pressed="true"]{opacity:1;background:rgba(255,255,255,.2)}
+.mu-library{flex:1 1 280px;padding:16px 16px 24px}
+.mu-library h3{font-size:19px;font-weight:700;margin:0 6px 8px}
+.mu-list{list-style:none;margin:0;padding:6px;border-radius:20px;background:rgba(255,255,255,.08)}
+.mu-list button{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:14px;text-align:left;cursor:pointer;transition:background .2s}
+.mu-list button:hover,.mu-list [aria-current="true"]{background:rgba(255,255,255,.12)}
+.mu-list .mu-art{flex:none;width:46px;height:46px;border-radius:10px}
+.mu-list span:nth-child(2){flex:1;min-width:0}
+.mu-list b{display:block;font-size:15px;font-weight:500}
+.mu-list [aria-current="true"] b{font-weight:700}
+.mu-eq{display:flex;align-items:flex-end;gap:2px;height:16px;margin-right:4px}
+.mu-eq i{width:3px;height:100%;border-radius:2px;background:#fff;transform-origin:bottom;transform:scaleY(.3)}
+.mu-eq.on i{animation:mu-eq .8s ease-in-out infinite alternate}
+.mu-eq.on i:nth-child(2){animation-delay:-.5s}.mu-eq.on i:nth-child(3){animation-delay:-.25s}
+@keyframes mu-eq{to{transform:scaleY(1)}}
+/* the frame around the player goes dark with it */
+.motion-smooth:has(.music){background:#14141c;color:#fff}
+.ph-app:has(.music){background:#0b0b12;color:#fff}
+.ph.in-app:has(.ph-app:not(.closing):not(.under) .music) .ph-status{color:#fff}
