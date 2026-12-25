@@ -13,7 +13,7 @@ and an AI that answers questions about me.
 ![Framer Motion](https://img.shields.io/badge/Framer%20Motion-animation-0055ff?logo=framer&logoColor=fff)
 ![License](https://img.shields.io/badge/code-MIT-green)
 
-![The desktop](docs/desktop.jpg)
+[![Walkthrough: the desktop, projects, Ask Me and the phone version](docs/demo.gif)](https://akshat-shukla-folio.vercel.app)
 
 </div>
 
