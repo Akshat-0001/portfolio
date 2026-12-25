@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .vercel
 .env*
+
+# personal music: copyrighted tracks stay off the public repo (built-in ambient tracks play instead)
+src/portfolio/songs/

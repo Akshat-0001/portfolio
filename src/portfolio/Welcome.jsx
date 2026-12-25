@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { art, MAIN, PROJECTS, PROFILE, openPortfolio } from "./registry";
 
 const ease = [0.32, 0.72, 0, 1];
+const tile = "relative cursor-pointer overflow-hidden rounded-2xl border border-black/10 bg-black/[0.03] text-left shadow-sm transition-transform hover:scale-[1.02] dark:border-white/10 dark:bg-white/[0.05]";
 const stop = (e) => e.stopPropagation();
 const primary = "cursor-pointer rounded-full bg-[#007aff] px-5 py-2 text-[13.5px] font-semibold text-white hover:brightness-110";
 const quiet = "cursor-pointer rounded-full px-4 py-2 text-[13.5px] font-medium text-gray-500 hover:bg-black/5 dark:text-white/60 dark:hover:bg-white/10";
@@ -80,29 +81,32 @@ function Cards({ onClose, onTour }) {
     </div>,
     <div>
       <h2 className="mb-4 text-center text-[22px] font-bold">Start with these</h2>
-      <div className="space-y-2">
-        {PROJECTS.slice(0, 3).map((p) => (
-          <button key={p.key} className={row} onClick={then(() => openPortfolio(p.key))}>
-            <img src={p.icon} alt="" className="size-10" />
-            <span className="text-[13.5px] font-semibold">{p.label}</span>
-            <span className="ml-auto text-gray-400">›</span>
-          </button>
-        ))}
+      <div className="grid grid-cols-2 gap-3">
+        {PROJECTS.slice(0, 3).map((p, i) => {
+          const id = p.key.slice(2);
+          const [tag, hook] = globalThis.HOOKS[id];
+          return (
+            <button key={p.key} className={`${tile} ${i === 0 ? "col-span-2" : ""}`} onClick={then(() => openPortfolio(p.key))}>
+              <span className={`relative block ${i === 0 ? "h-36" : "h-24"}`} dangerouslySetInnerHTML={{ __html: globalThis.coverFor(id) }} />
+              <span className="absolute left-2 top-2 z-10 rounded-full bg-white/90 px-2 py-0.5 text-[10px] font-bold text-gray-900">{tag}</span>
+              <span className="block px-3 py-2">
+                <b className="block truncate text-[13px]">{p.label}</b>
+                {i === 0 && <span className="block text-[11.5px] text-gray-500 dark:text-white/55">{hook}</span>}
+              </span>
+            </button>
+          );
+        })}
       </div>
     </div>,
-    <div>
-      <h2 className="mb-4 text-center text-[22px] font-bold">Where to?</h2>
-      <div className="space-y-2">
-        {[
-          ["💼", "I'm hiring", "Everything on one page, with my resume", () => window.dispatchEvent(new Event("pf_quick"))],
-          ["📂", "Show me projects", "Browse what I've built", () => openPortfolio("projects")],
-          ["🧭", "Show me around", "A short tour of the bar below", onTour],
-        ].map(([icon, title, sub, action]) => (
-          <button key={title} className={row} onClick={then(action)}>
-            <span className="text-[22px]">{icon}</span>
-            <span><b className="block text-[13.5px]">{title}</b><span className="text-[12px] text-gray-500 dark:text-white/55">{sub}</span></span>
-          </button>
-        ))}
+    <div className="flex min-h-[320px] flex-col items-center text-center">
+      <h2 className="text-[24px] font-bold tracking-tight">Let me show you around</h2>
+      <TourPreview />
+      <button autoFocus onClick={then(onTour)} className="w-full cursor-pointer rounded-full bg-[#007aff] py-3 text-[15px] font-semibold text-white shadow-lg shadow-[#007aff]/30 transition hover:brightness-110 active:scale-[0.98]">
+        Take the tour
+      </button>
+      <div className="mt-2.5 grid w-full grid-cols-2 gap-2.5">
+        <button className="cursor-pointer rounded-full border border-black/10 bg-black/[0.03] py-2.5 text-[13.5px] font-medium text-gray-700 transition hover:bg-black/[0.07] dark:border-white/15 dark:bg-white/[0.06] dark:text-white/80 dark:hover:bg-white/10" onClick={then(() => window.dispatchEvent(new Event("pf_quick")))}>Recruiter view</button>
+        <button className="cursor-pointer rounded-full border border-black/10 bg-black/[0.03] py-2.5 text-[13.5px] font-medium text-gray-700 transition hover:bg-black/[0.07] dark:border-white/15 dark:bg-white/[0.06] dark:text-white/80 dark:hover:bg-white/10" onClick={then(() => openPortfolio("projects"))}>See projects</button>
       </div>
     </div>,
   ];
@@ -112,12 +116,12 @@ function Cards({ onClose, onTour }) {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} onClick={stop}
       className="fixed inset-0 z-[1000000] grid place-items-center bg-black/35 p-4 backdrop-blur-md">
       <motion.div role="dialog" aria-modal="true" aria-label="Welcome" initial={{ y: 24, scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: 12, scale: 0.97 }} transition={{ duration: 0.5, ease }}
-        className="flex max-h-full w-full max-w-md flex-col overflow-y-auto rounded-3xl border border-black/10 bg-white p-7 text-gray-900 shadow-2xl dark:border-white/10 dark:bg-[#1e1e1e] dark:text-white">
+        className="flex max-h-full w-full max-w-md flex-col overflow-y-auto overflow-x-hidden rounded-3xl border border-black/10 bg-white p-7 text-gray-900 shadow-2xl dark:border-white/10 dark:bg-[#1e1e1e] dark:text-white">
         <div className="min-h-[320px]">
           <motion.div key={page} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.4, ease }}>{pages[page]}</motion.div>
         </div>
         <div className="mt-5 flex items-center justify-between">
-          <button className={quiet} onClick={onClose}>{last ? "Just explore" : "Skip"}</button>
+          <button className={`${quiet} ${last ? "invisible" : ""}`} onClick={() => setPage(pages.length - 1)}>Skip</button>
           <div className="flex gap-1.5">
             {pages.map((_, i) => (
               <button key={i} aria-label={`Page ${i + 1}`} onClick={() => setPage(i)} className={`h-2 cursor-pointer rounded-full transition-all ${i === page ? "w-5 bg-[#007aff]" : "w-2 bg-gray-400/50"}`} />
@@ -137,8 +141,36 @@ const STEPS = () => [
   [dockItem("ask"), "Ask Me", "Ask a question about me and get an answer."],
   [dockItem("resume"), "Resume", "Read it here or download it."],
   ['[data-dock="Settings"]', "Settings", "Light or dark, wallpaper, sound and the dock."],
-  ['[aria-label="Apple menu"]', "That's it", "Replay this tour or the welcome from this menu any time."],
+  ['[aria-label="Akshat menu"]', "That's it", "Replay this tour or the welcome from this menu any time."],
 ];
+
+// A little dock that plays the tour: the spotlight hops from app to app.
+const PREVIEW = [["projects", "Projects"], ["about", "About Me"], ["ask", "Ask Me"], ["resume", "Resume"]];
+
+function TourPreview() {
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    const timer = setInterval(() => setAt((i) => (i + 1) % PREVIEW.length), 1300);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <div aria-hidden="true" className="relative my-6 flex w-full flex-1 items-end justify-center overflow-hidden rounded-2xl bg-cover bg-center pb-4 pt-12" style={{ backgroundImage: "linear-gradient(160deg,#9cc7ee,#2f6fd6 55%,#0b2a86)", minHeight: 148 }}>
+      <div className="flex gap-2.5 rounded-2xl border border-white/30 bg-white/25 p-2 backdrop-blur-md">
+        {PREVIEW.map(([key, label], i) => (
+          <motion.span key={key} className="relative block" animate={{ y: i === at ? -10 : 0, scale: i === at ? 1.18 : 1, opacity: i === at ? 1 : 0.55 }} transition={{ type: "spring", stiffness: 320, damping: 22 }}>
+            <img src={art(key)} alt="" className="size-11" />
+            {i === at && (
+              <motion.span layoutId="tour-tip" transition={{ type: "spring", stiffness: 300, damping: 28 }}
+                className="absolute bottom-full left-1/2 mb-2.5 -translate-x-1/2 whitespace-nowrap rounded-lg bg-white px-2.5 py-1 text-[11.5px] font-semibold text-gray-900 shadow-lg">
+                {label}
+              </motion.span>
+            )}
+          </motion.span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 function Tour({ onClose }) {
   const [steps] = useState(STEPS);

@@ -4,9 +4,21 @@ globalThis.PROFILE = {
   name: "Akshat Shukla",
   role: "Software Developer · Agentic AI and Full-Stack",
   pitch: "Full-stack developer building agentic AI with LLMs, RAG, LangGraph and MCP. I build apps from scratch with React, Node.js and Postgres, and deploy them. Psst: one is on the Play Store.",
+  // the About Me window: the personal story
+  about: [
+    "I got into code around 2020 by building things for people: freelance websites, and a Discord music bot called Chilli Oil that ended up on 150+ servers. Since then it has been game-server scripts, a hackathon teammate app that's on Google Play, and now production software at Mochan Labs.",
+    "These days I'm most into agentic AI: agents that use real tools through MCP, and retrieval that keeps their answers grounded. I like taking an idea all the way, from the database schema to a deployed app, and I review what AI agents write before it ships.",
+    "Away from the keyboard I play chess for an hour or more a day, and I play guitar.",
+  ],
+  // the recruiter view: what I do, for someone deciding whether to call
+  summary: [
+    "I'm a Software Developer at Mochan Labs, building software that businesses run on: a weighbridge system used at stone crusher sites, and an order dispatch system that I moved from AWS to Supabase and Render without anyone resetting a password.",
+    "I work across React, Node.js, ASP.NET Core and Postgres, and build agentic AI with LLMs, RAG, LangGraph and MCP. Before this I interned in frontend at Storyvord, and I finished a B.E. in Computer Science at Chandigarh University in 2026.",
+  ],
   email: "com.akshat.dev@gmail.com",
   links: {
     github: "https://github.com/Akshat-0001",
+    repo: "https://github.com/Akshat-0001/portfolio", // the code of this site
     linkedin: "https://linkedin.com/in/akshat0603",
     resume: "assets/Akshat_Shukla_Resume.pdf",
   },

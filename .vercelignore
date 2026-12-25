@@ -8,3 +8,5 @@ preview
 .github
 .git
 *.log
+
+src/portfolio/songs

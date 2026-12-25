@@ -480,7 +480,9 @@ export default function Phone() {
 
       {quick && (
         <div id="quick" className="select-text" style={{ zIndex: 60 }}
-          onClick={(e) => { if (e.target.closest("[data-close-quick]")) setQuick(false); else onOpenClick(e); }}
+          onClick={(e) => {
+            if (e.target.closest("[data-close-quick], [data-open]")) globalThis.closeQuick(e.currentTarget, () => { setQuick(false); onOpenClick(e); });
+          }}
           dangerouslySetInnerHTML={{ __html: globalThis.quickView().replace("Desktop view", "Close") }} />
       )}
       {center && <ControlCenter wallpaper={wallpaper} brightness={brightness} onBrightness={setBrightness} onClose={() => setCenter(false)} onOpen={open} onRecruiter={() => setQuick(true)}

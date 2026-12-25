@@ -33,7 +33,7 @@ import { normalizeWallpaperPath } from "../constants/wallpapers";
 import WallpaperLayer from "../components/WallpaperLayer";
 import Welcome from "../portfolio/Welcome";
 
-export default function Desktop({ setStage, isLocked = false }) {
+export default function Desktop({ setStage }) {
   const windows = useAppStore((s) => s.windows);
   const openApp = useAppStore((s) => s.openApp);
   const isDarkMode = useAppStore((s) => s.isDarkMode);
@@ -524,8 +524,7 @@ export default function Desktop({ setStage, isLocked = false }) {
     >
       <WallpaperLayer src={wallpaper} />
 
-      {/* Only show TopBar, Windows, and Dock when NOT locked */}
-      {!isLocked && (
+      {(
         <>
           <div className="absolute left-0 right-0 top-0 z-40">
             <TopBar
@@ -964,18 +963,13 @@ export default function Desktop({ setStage, isLocked = false }) {
         )}
       </AnimatePresence>
 
-      {/* Windows always render (even when locked) so audio/video keeps playing */}
-      <div style={{ 
-        opacity: isLocked ? 0 : 1, 
-        pointerEvents: isLocked ? 'none' : 'auto',
-        transition: 'opacity 0.3s ease'
-      }}>
+      <div>
         {windows.map((w) => (
           <AppWindow window={w} key={w.id} />
         ))}
       </div>
 
-      {!isLocked && (
+      {(
         <>
 
           {/* Context Menu */}

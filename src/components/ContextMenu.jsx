@@ -637,11 +637,9 @@ export default function ContextMenu({ x, y, onClose, onOpenFinder, hasClipboard,
                   <span className={`text-[9px] font-medium ${isDarkMode ? "text-white/30" : "text-zinc-400"}`}>More</span>
                 </div>
               </div>
-              <div className="mt-4 grid grid-cols-3 gap-2">
+              <div className="mt-4 grid grid-cols-1 gap-2">
                 {[
                   ["desktop", "Home Screen", <FiMonitor className="h-4 w-4" />],
-                  ["lockscreen", "Lock Screen", <FiEye className="h-4 w-4" />],
-                  ["both", "Both", <BsLayers className="h-4 w-4" />],
                 ].map(([target, label, icon]) => (
                   <button
                     key={target}

@@ -28,7 +28,7 @@ const COVERS = {
 };
 export const Art = ({ track, size = "45%" }) => (
   <span className="mu-art" style={{ background: `linear-gradient(145deg,${track.colors[1]},${track.colors[0]})` }}>
-    {COVERS[track.title] ? <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">{COVERS[track.title]}</svg> : <Glyph name="note" size={size} />}
+    {track.art ? <img src={track.art} alt="" draggable={false} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : COVERS[track.title] ? <svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true">{COVERS[track.title]}</svg> : <Glyph name="note" size={size} />}
   </span>
 );
 

@@ -8,13 +8,27 @@ const AMBIENT = [
   { title: "Homeward", step: 0.28, bars: 24, colors: ["#3a2a05", "#ffc83d"], chords: [[48, 55, 64], [55, 62, 71], [57, 64, 72], [53, 60, 69]] },
 ];
 
-// Drop your own audio files into src/portfolio/songs and they replace the pieces
-// above. The file name is the title; one containing "interstellar" plays first.
+// Audio files in src/portfolio/songs replace the pieces above. Name each "Title - Artist";
+// a .jpg with the same name is its cover, and colors.json holds colours taken from the covers.
 const files = import.meta.glob("./songs/*.{mp3,m4a,ogg,wav}", { eager: true, query: "?url", import: "default" });
-const first = (t) => (/interstellar/i.test(t.title) ? 0 : 1);
+const covers = import.meta.glob("./songs/*.jpg", { eager: true, query: "?url", import: "default" });
+const palette = Object.values(import.meta.glob("./songs/colors.json", { eager: true, import: "default" }))[0] || {};
+// these play first; the rest follow alphabetically
+const FIRST = ["Cornfield Chase", "Yellow", "Somewhere Only We Know"];
+const rank = (t) => (FIRST.indexOf(t.title) + 1 || FIRST.length + 1);
 const MINE = Object.entries(files)
-  .map(([path, src]) => ({ title: path.split("/").pop().replace(/\.\w+$/, ""), artist: "My library", src, colors: ["#101828", "#7aa2ff"] }))
-  .sort((a, b) => first(a) - first(b));
+  .map(([path, src]) => {
+    const name = path.split("/").pop().replace(/\.\w+$/, "");
+    const cut = name.lastIndexOf(" - ");
+    return {
+      title: cut < 0 ? name : name.slice(0, cut),
+      artist: cut < 0 ? "My library" : name.slice(cut + 3),
+      src,
+      art: covers[path.replace(/\.\w+$/, ".jpg")],
+      colors: palette[name] || ["#101828", "#7aa2ff"],
+    };
+  })
+  .sort((a, b) => rank(a) - rank(b) || a.title.localeCompare(b.title));
 export const TRACKS = MINE.length ? MINE : AMBIENT;
 
 const PATTERN = [0, 1, 2, 1, 3, 2, 1, 2];

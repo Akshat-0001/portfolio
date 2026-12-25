@@ -39,7 +39,7 @@ export default function Island() {
     return () => window.removeEventListener("pointerdown", away, true);
   }, [open]);
 
-  const cover = <span className="island-cover" style={{ background: `radial-gradient(circle at 30% 25%, ${track.colors[1]}, ${track.colors[0]} 70%)` }} />;
+  const cover = <span className="island-cover" style={{ background: track.art ? `center / cover url("${track.art}")` : `radial-gradient(circle at 30% 25%, ${track.colors[1]}, ${track.colors[0]} 70%)` }} />;
 
   return createPortal(
     <div id="island" className={open ? "open" : ""} onPointerEnter={(e) => e.pointerType === "mouse" && setOpen(true)} onPointerLeave={(e) => e.pointerType === "mouse" && setOpen(false)} onClick={(e) => e.stopPropagation()}>

@@ -5,13 +5,6 @@
   const chips = (list) => `<div class="chips">${list.map((s) => `<span>${esc(s)}</span>`).join("")}</div>`;
   const list = (items) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
   const ext = (url, label, cls = "btn") => `<a class="${cls}" href="${url}" target="_blank" rel="noopener">${label}</a>`;
-  const TILES = [
-    ["linear-gradient(#5ac8fa,#007aff)", "M10 3v9m0-9L6.500 6.500M10 3l3.500 3.500M4 13v3h12v-3"],
-    ["linear-gradient(#6ee787,#28a745)", "M7.500 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 16c.6-3 2.600-4.500 5.500-4.500S12.400 13 13 16M13 3.500a3 3 0 0 1 0 5.500M15 12c1.700.6 2.700 2 3 4"],
-    ["linear-gradient(#c58bff,#7b4dff)", "M5 2.500h7L15.500 6v11.500h-11v-15zM7 9h6M7 12h6M7 15h3"],
-    ["linear-gradient(#ffc46b,#ff8a00)", "M10 2.500l2.300 4.700 5.200.8-3.800 3.600.9 5.200L10 14.400 5.400 16.800l.9-5.200L2.500 8l5.200-.8z"],
-  ];
-  const stats = () => `<div class="facts">${P.stats.map(([n, t], i) => `<div><i style="background:${TILES[i % 4][0]}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="${TILES[i % 4][1]}"/></svg></i><span>${esc(t[0].toUpperCase() + t.slice(1))}</span><b>${n}</b></div>`).join("")}</div>`;
   const awards = () => P.awards.map(([t, d, u]) => `<article class="card"><a href="${u}" target="_blank" rel="noopener"><b>${esc(t)}</b> ↗</a><div class="mute">${esc(d)}</div></article>`).join("");
   const jobs = () => P.experience.map((e) => `<article><b>${e.title} · ${e.org}</b><div class="mute">${e.when}${e.note ? " · " + e.note : ""}</div>${list(e.points)}</article>`).join("");
 
@@ -87,7 +80,7 @@
       title: "About Me", w: 760, h: 540, side: true,
       render(el) {
         sidebar(el, "Akshat", [
-          ["me", "Overview", "#0a84ff", () => `<div class="profile"><img src="assets/photo.jpg" alt="Akshat Shukla"><h2>${P.name}</h2><div class="mute">${P.role}</div><p>${esc(P.pitch)}</p><div class="row center"><button class="btn" data-open="ask">Ask me anything</button><button class="btn plain" data-open="resume">Resume</button></div></div>${stats()}`],
+          ["me", "Overview", "#0a84ff", () => `<div class="profile"><img src="assets/photo.jpg" alt="Akshat Shukla"><h2>${P.name}</h2><div class="mute">${P.role}</div><div class="bio">${P.about.map((x) => `<p>${esc(x)}</p>`).join("")}</div><div class="row center"><button class="btn" data-open="ask">Ask me anything</button><button class="btn plain" data-open="resume">Resume</button></div><p class="bio-source">${ext(P.links.repo, "This site is open source on GitHub ↗", "")}</p></div>`],
           ["skills", "Skills", "#bf5af2", () => Object.entries(P.skills).map(([k, v]) => `<h3>${k}</h3><div class="card">${chips(v)}</div>`).join("")],
           ["hobbies", "Hobbies", "#ff375f", hobbies],
           ["edu", "Education", "#ff9f0a", () => `<h2>Education</h2><div class="card"><b>${P.education.degree}</b><div class="mute">${P.education.school} · ${P.education.when} · ${P.education.grade}</div></div>`],
@@ -227,16 +220,62 @@
   };
   P.projects.forEach((p) => (apps["p:" + p.id] = () => projectApp(p)));
 
-  const quickView = () => `<div class="page">
-    <div class="top"><a class="btn" href="${P.links.resume}" download>Download resume</a>${ext(P.links.github, "GitHub", "btn plain")}${ext(P.links.linkedin, "LinkedIn", "btn plain")}<a class="btn plain" href="mailto:${P.email}">Email</a><button class="btn plain" data-close-quick>✕ Desktop view</button></div>
-    <h1>${P.name}</h1><p class="mute">${P.role} · ${P.email}</p><p style="margin:10px 0">${esc(P.pitch)}</p>${stats()}
-    <h2>Experience</h2>${jobs()}
-    <h2>Selected projects</h2>${P.projects.filter((p) => p.featured).map((p) => `<article><b>${esc(p.name)}</b> <span class="mute">· ${p.stack.join(", ")}</span><div>${esc(p.summary)}</div>${p.repo ? `<a href="${p.repo}" target="_blank" rel="noopener">Code ↗</a> ` : ""}${p.live ? `<a href="${p.live}" target="_blank" rel="noopener">Google Play ↗</a>` : ""}</article>`).join("")}
-    <h2>Skills</h2>${Object.entries(P.skills).map(([k, v]) => `<p><b>${k}:</b> ${v.join(", ")}</p>`).join("")}
-    <h2>Education</h2><p>${P.education.degree}, ${P.education.school} (${P.education.when}), ${P.education.grade}</p>
-    <h2>Publications and awards</h2>${awards()}
-    <h2>Outside work</h2><p>Chess every day (${P.hobbies.chess.games.toLocaleString("en-US")} games in the last year, about ${(P.hobbies.chess.games / P.hobbies.chess.days).toFixed(1)} a day) and guitar.</p></div>`;
+  // A picture of each project built from its own screenshots, so no two look alike
+  const COVERS = { teamfinder: [2, 3, 1], weighbridge: [0], "weighbridge-mobile": [0, 1], odts: [0], "doctor-app": [1] };
+  const cover = (id) => {
+    const shots = globalThis.shotsFor?.(id) || [];
+    const picked = (COVERS[id] || [0]).map((i) => (shots[i] || shots[0])?.src).filter(Boolean);
+    return `<span class="cv cv-${id}">${picked.map((src) => `<img src="${src}" alt="" loading="lazy" draggable="false">`).join("")}</span>`;
+  };
+  globalThis.coverFor = cover;
+
+  const HOOKS = {
+    teamfinder: ["On Google Play", "Find hackathon teammates, with AI suggestions"],
+    weighbridge: ["20+ releases", "Truck weighing software running at crusher sites"],
+    "weighbridge-mobile": ["Live on phones", "Owners see each plant's sales from anywhere"],
+    odts: ["In production", "Orders and stock for 79 dealers"],
+    "doctor-app": ["Agentic AI", "Book a doctor by chatting, powered by MCP"],
+  };
+  globalThis.HOOKS = HOOKS;
+
+  const work = (p) => `<article class="qv-work">
+    <button class="qv-shot" data-open="p:${p.id}" aria-label="Open ${esc(p.name)}">${cover(p.id)}</button>
+    <div class="qv-info"><em class="qv-tag qv-tag-${p.id}">${HOOKS[p.id]?.[0] || esc(p.tag)}</em><h3>${esc(p.name)}</h3><p>${esc(p.summary)}</p>
+    <div class="qv-chips">${p.stack.slice(0, 5).map((s) => `<span>${esc(s)}</span>`).join("")}</div>
+    <div class="qv-links">${p.live ? ext(p.live, "Google Play ↗", "") : ""}${p.repo ? ext(p.repo, "Code ↗", "") : ""}<button data-open="p:${p.id}">Screenshots →</button></div></div></article>`;
+
+  const quickView = () => {
+    const [main, early] = [P.experience.filter((e) => !e.early), P.experience.filter((e) => e.early)];
+    const { chess } = P.hobbies;
+    return `<div class="page qv">
+    <div class="top"><a class="btn" href="${P.links.resume}" download>Download resume</a><a class="btn plain" href="mailto:${P.email}">Email me</a><button class="btn plain" data-close-quick>✕ Desktop view</button></div>
+    <div class="qv-hero">
+      <div class="qv-intro"><h1>${P.name}</h1><p class="qv-role">${P.role}</p>${P.summary.map((x) => `<p class="qv-pitch">${esc(x)}</p>`).join("")}
+      <div class="qv-who">${ext(P.links.github, "GitHub", "")}${ext(P.links.linkedin, "LinkedIn", "")}${ext(P.links.repo, "Source of this site", "")}<a href="mailto:${P.email}">${P.email}</a></div></div>
+      <img src="/assets/photo.jpg" alt="${P.name}"></div>
+    <h2>Selected work</h2><div class="qv-grid">${P.projects.filter((p) => p.featured).map(work).join("")}</div>
+    <h2>Experience</h2><div class="qv-time">${main.map((e) => `<article><i></i><small>${e.when}</small><h3>${e.title} <span>· ${e.org}</span></h3>${list(e.points)}</article>`).join("")}
+      <article><i></i><small>Earlier</small>${early.map((e) => `<h3>${e.title} <span>· ${e.org} · ${e.when}</span></h3>`).join("")}</article></div>
+    <h2>Skills</h2><div class="qv-skills">${Object.entries(P.skills).map(([k, v]) => `<div><b>${k}</b><div class="qv-chips">${v.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>`).join("")}</div>
+    <h2>Education and awards</h2><div class="qv-grid">
+      <div class="qv-card"><b>${P.education.school}</b><p>${P.education.degree}</p><p>${P.education.when} · ${P.education.grade}</p></div>
+      ${P.awards.map(([t, d, u]) => `<a class="qv-card" href="${u}" target="_blank" rel="noopener"><b>${esc(t)} ↗</b><p>${esc(d)}</p></a>`).join("")}
+      <div class="qv-card"><b>Outside work</b><p>♞ ${chess.games.toLocaleString("en-US")} chess games in the last year, about ${(chess.games / chess.days).toFixed(1)} a day.</p><p>🎸 Guitar</p></div></div>
+    <footer class="qv-end"><h3>Like what you see?</h3><p>Let's talk about what I can build for your team.</p><a href="mailto:${P.email}">Email me</a></footer></div>`;
+  };
 
   globalThis.Apps = apps;
   globalThis.quickView = quickView;
+  // slides the recruiter view away, then lets the caller remove it
+  globalThis.closeQuick = (el, done) => {
+    if (el.dataset.closing) return;
+    el.dataset.closing = "1";
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const out = el.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: still ? "none" : "translateY(48px) scale(.97)" }],
+      { duration: 340, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+    let over = false;
+    const finish = () => { if (!over) { over = true; done(); } };
+    out.onfinish = finish;
+    setTimeout(finish, 500); // a hidden tab may never report the end
+  };
 })();

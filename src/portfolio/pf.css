@@ -99,13 +99,7 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .switch.on i{background:#30d158}.switch.on i::after{transform:translateX(16px)}
 
 &#quick{position:fixed;inset:0;z-index:1000;overflow:auto;background:#f5f5f7;color:#1d1d1f;font-size:15px;--mute:#6e6e73;--card:#fff;--line:#e3e3e8;--blue:#06c;--ink:#1d1d1f;animation:fade .25s}
-&#quick .page{max-width:820px;margin:0 auto;padding:28px 22px 70px;animation:none}
-&#quick .top{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-bottom:24px}
-&#quick h1{font-size:40px;line-height:1.1;letter-spacing:-.035em}
-&#quick h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin:32px 0 12px;border-bottom:1px solid var(--line);padding-bottom:6px}
-&#quick ul{padding-left:20px;margin-top:4px}
-&#quick article{margin-bottom:14px}
-&#quick .stats div{border:1px solid var(--line)}
+
 
 
 .body{height:100%;user-select:text}
@@ -208,3 +202,92 @@ html.dark #quick#quick{background:#161618;color:#f2f2f7;--ink:#f2f2f7;--mute:#a1
 .settings-page>*:nth-child(3){animation-delay:.1s}
 .settings-page>*:nth-child(n+4){animation-delay:.14s}
 @keyframes settingsIn{from{opacity:0;transform:translateY(14px)}}
+
+/* project artwork */
+.cv{position:relative;display:block;width:100%;height:100%;overflow:hidden;background:#1d2b50}
+.cv img{position:absolute;display:block;max-width:none;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.2,.9,.25,1)}
+.cv-teamfinder{background:linear-gradient(135deg,#0b1026,#2b2a86)}
+.cv-teamfinder img{width:30%;border-radius:10px;top:12%;left:35%;z-index:2}
+.cv-teamfinder img:nth-child(2){left:7%;top:24%;transform:rotate(-7deg);z-index:1}
+.cv-teamfinder img:nth-child(3){left:63%;top:24%;transform:rotate(7deg);z-index:1}
+.cv-weighbridge{background:linear-gradient(135deg,#1b5fd9,#6fb6ff)}
+.cv-weighbridge img{width:86%;left:7%;top:13%;border-radius:8px}
+.cv-weighbridge-mobile{background:linear-gradient(135deg,#3b1d6e,#9a5cf0)}
+.cv-weighbridge-mobile img{width:34%;left:18%;top:12%;border-radius:12px;transform:rotate(-6deg)}
+.cv-weighbridge-mobile img:nth-child(2){left:49%;top:22%;transform:rotate(6deg)}
+.cv-odts{background:linear-gradient(135deg,#ff8a00,#ffc85c)}
+.cv-odts img{width:90%;left:5%;top:17%;border-radius:8px}
+.cv-doctor-app{background:linear-gradient(135deg,#0f8f84,#55d6b4)}
+.cv-doctor-app img{width:86%;left:7%;top:13%;border-radius:8px}
+button:hover>.cv-weighbridge img,button:hover>.cv-odts img,button:hover>.cv-doctor-app img,button:hover .cv-weighbridge img{transform:scale(1.05)}
+button:hover .cv-teamfinder img:first-child,button:hover .cv-weighbridge-mobile img{translate:0 -6px}
+
+/* 30-second recruiter view */
+#quick .page.qv{max-width:920px;margin:0 auto;padding:0 20px 60px;animation:none}
+#quick .qv .top{position:sticky;top:0;z-index:5;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin:0 -20px 14px;padding:14px 20px;background:color-mix(in srgb,var(--page) 82%,transparent);backdrop-filter:blur(18px)}
+#quick .qv .top .btn{border-radius:99px}
+#quick .qv>*:not(.top){animation:qv-rise .6s cubic-bezier(.2,.9,.25,1) backwards}
+#quick .qv>:nth-child(3){animation-delay:.08s}#quick .qv>:nth-child(n+4){animation-delay:.16s}
+@keyframes qv-rise{from{opacity:0;transform:translateY(18px)}}
+#quick .qv-hero{display:flex;gap:48px;align-items:center;justify-content:space-between;padding:34px 0 36px}
+#quick .qv-intro{min-width:0;max-width:600px}
+#quick .qv-hero>img{width:200px;height:240px;flex:none;border-radius:14px;object-fit:cover;object-position:50% 25%}
+#quick .qv-hero h1{font-size:56px;font-weight:700;line-height:1;letter-spacing:-.045em;color:var(--ink)}
+#quick .qv-role{margin-top:12px;font-size:17px;font-weight:500;color:var(--ink)}
+#quick .qv-pitch{margin-top:14px;font-size:15.5px;line-height:1.65;color:var(--mute)}
+#quick .qv-who{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:20px;font-size:14px;font-weight:500}
+#quick .qv-who a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1.5px;text-underline-offset:5px;transition:text-decoration-color .2s}
+#quick .qv-who a:hover{text-decoration-color:currentColor}
+#quick .qv h2{margin:38px 0 14px;padding:0;border:0;font-size:24px;text-transform:none;letter-spacing:-.02em;color:var(--ink)}
+#quick .qv h3{font-size:16px;line-height:1.3}
+#quick .qv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#quick .qv-work{display:flex;flex-direction:column;margin:0;overflow:hidden;border-radius:22px;background:var(--card);box-shadow:0 4px 18px rgba(0,0,0,.07)}
+#quick .qv-shot{display:block;height:220px;padding:0;border:0;cursor:pointer}
+#quick .qv-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:6px;padding:16px 18px 18px}
+#quick .qv-info p{font-size:13.5px;line-height:1.45;color:var(--mute)}
+#quick .qv-tag{padding:2px 10px;border-radius:99px;font-size:11px;font-style:normal;font-weight:700;background:#e8f0ff;color:#0a58d6}
+#quick .qv-tag-teamfinder{background:#e3f7e8;color:#157a34}#quick .qv-tag-weighbridge-mobile{background:#f0e8ff;color:#6a2ec9}
+#quick .qv-tag-odts{background:#fff0db;color:#a85a00}#quick .qv-tag-doctor-app{background:#def5f1;color:#0b6f65}
+#quick .qv-chips{display:flex;flex-wrap:wrap;gap:6px}
+#quick .qv-chips span{padding:3px 10px;border-radius:99px;background:rgba(128,128,140,.16);font-size:12px}
+#quick .qv-links{display:flex;gap:14px;margin-top:auto;padding-top:8px;font-size:13px;font-weight:600}
+#quick .qv-links a,#quick .qv-links button{padding:0;border:0;background:none;color:var(--blue);font:inherit;text-decoration:none;cursor:pointer}
+#quick .qv-time{padding:22px 22px 6px;border-radius:22px;background:var(--card)}
+#quick .qv-time article{position:relative;margin:0;padding:0 0 18px 26px;border-left:2px solid var(--line)}
+#quick .qv-time article:last-child{border-color:transparent}
+#quick .qv-time i{position:absolute;left:-7px;top:3px;width:12px;height:12px;border-radius:50%;background:#0a66ff;box-shadow:0 0 0 4px #e8f0ff}
+#quick .qv-time small{color:var(--mute);font-weight:600}
+#quick .qv-time h3 span{font-weight:500;color:var(--mute)}
+#quick .qv-time li{font-size:13.5px;color:var(--mute)}
+#quick .qv-skills{display:grid;gap:14px;padding:20px 22px;border-radius:22px;background:var(--card)}
+#quick .qv-skills b{display:block;margin-bottom:6px;font-size:13px}
+#quick .qv-card{display:block;padding:18px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none}
+#quick .qv-card p{margin-top:4px;font-size:13px;line-height:1.45;color:var(--mute)}
+#quick .qv-end{margin-top:46px;padding-top:30px;border-top:1px solid var(--line)}
+#quick .qv .qv-end h3{font-size:26px;color:var(--ink)}
+#quick .qv-end p{margin-top:4px;color:var(--mute)}
+#quick .qv-end a{display:inline-block;margin-top:16px;padding:9px 24px;border-radius:99px;background:var(--ink);color:var(--page);font-weight:600;text-decoration:none}
+@media (max-width:640px){
+#quick .qv-hero{flex-direction:column-reverse;align-items:flex-start;gap:20px;padding:12px 0 26px}
+#quick .qv-hero>img{width:104px;height:104px;border-radius:50%}
+#quick .qv-hero h1{font-size:40px}
+#quick .qv-grid{grid-template-columns:minmax(0,1fr)}
+#quick .qv-hero>div{width:100%;min-width:0}
+#quick .qv .top{justify-content:center;flex-wrap:nowrap;gap:6px}
+#quick .qv .top .btn{padding:7px 12px;font-size:13px;white-space:nowrap}
+#quick .qv-shot{height:200px}
+}
+#quick{--page:#f5f5f7}
+html.dark #quick#quick{--page:#161618}
+html body #quick#quick{animation:qv-in .45s cubic-bezier(.2,.9,.25,1)}
+@keyframes qv-in{from{opacity:0;transform:translateY(48px) scale(.97)}}
+@media (prefers-reduced-motion:reduce){html body #quick#quick{animation:qv-fade .35s ease}#quick .qv>*:not(.top){animation:none}}
+@keyframes qv-fade{from{opacity:0}}
+
+/* longer bios read better left-aligned */
+.profile .bio{max-width:520px;margin:16px auto 20px;text-align:left}
+.profile .bio p{margin:0 0 10px;font-size:14px;line-height:1.65}
+.profile .bio p:last-child{margin:0}
+#quick .qv-pitch+.qv-pitch{margin-top:10px}
+.profile .bio-source{margin-top:14px;font-size:12.5px}
+.profile .bio-source a{color:var(--blue)}
